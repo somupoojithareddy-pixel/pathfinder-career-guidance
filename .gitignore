@@ -1,0 +1,15 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# SQLite local runtime DB (auto-created & seeded from backend/seed_data.json)
+backend/pathfinder.db
+*.db-journal
+
+# Environment & OS
+.env
+.DS_Store
+Thumbs.db

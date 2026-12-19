@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PathFinder – Career Guidance for Indian Students</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')">
+      <span class="logo-dot"></span>PathFinder
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#how-it-works" onclick="showPage('home')">How It Works</a></li>
+      <li><a href="#stages" onclick="showPage('home')">Stages</a></li>
+      <li><button onclick="showPage('explore')">Colleges &amp; Careers</button></li>
+      <li><button onclick="showPage('history')">Saved Reports</button></li>
+      <li><button class="btn-nav" onclick="showPage('quiz')">Get Started</button></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+  <div class="hero-bg"><div class="hero-blob blob1"></div><div class="hero-blob blob2"></div><div class="grid-overlay"></div></div>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge animate-in" style="--delay:0s">🎓 India's Smartest Career Advisor</div>
+      <h1 class="hero-title animate-in" style="--delay:0.1s">Your Future.<br><em>Planned Right.</em></h1>
+      <p class="hero-sub animate-in" style="--delay:0.2s">A rule-based career guidance system powered by Python, Flask &amp; SQL that helps students after 10th, 12th, and B.Tech make confident decisions — based on marks, interests, budget, and goals.</p>
+      <div class="hero-ctas animate-in" style="--delay:0.3s">
+        <button class="btn-primary" onclick="showPage('quiz')">Find My Career Path →</button>
+        <button class="btn-ghost" onclick="showPage('explore')">Explore Colleges</button>
+      </div>
+      <div class="hero-stats animate-in" style="--delay:0.4s">
+        <div class="stat"><span id="statCareers">45</span>Career Paths</div>
+        <div class="stat"><span id="statColleges">141</span>Top Colleges</div>
+        <div class="stat"><span id="statCourses">30</span>Courses</div>
+        <div class="stat"><span id="statReports">0</span>Reports Saved</div>
+      </div>
+      <div class="api-status-pill" id="apiStatusPill">
+        <span class="status-dot"></span><span id="apiStatusText">Connecting to backend…</span>
+      </div>
+    </div>
+    <div class="hero-visual animate-in" style="--delay:0.2s">
+      <div class="floating-cards">
+        <div class="fc fc1">🏥 MBBS via NEET</div>
+        <div class="fc fc2">💻 Software Engineer</div>
+        <div class="fc fc3">🚀 IIT – JEE Advanced</div>
+        <div class="fc fc4">📊 Data Science</div>
+        <div class="fc fc5">⚖️ Law (CLAT)</div>
+        <div class="fc fc6">🎨 Design (NID)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-label">Process</div>
+      <h2 class="section-title">How PathFinder Works</h2>
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-num">01</div><div class="step-icon">📋</div><h3>Choose Your Stage</h3><p>Tell us where you are — after 10th, 12th, during B.Tech, or after graduation.</p></div>
+        <div class="step-card"><div class="step-num">02</div><div class="step-icon">✏️</div><h3>Fill the Smart Form</h3><p>Enter marks, entrance ranks, interests, hobbies, dream goals, budget and location preferences.</p></div>
+        <div class="step-card"><div class="step-num">03</div><div class="step-icon">⚙️</div><h3>Backend Engine Analyses</h3><p>Our Python/Flask rule-based engine queries our SQL database of careers, colleges, and courses.</p></div>
+        <div class="step-card"><div class="step-num">04</div><div class="step-icon">🎯</div><h3>Save &amp; Download</h3><p>Your personalised report is saved in SQL so you can revisit it anytime or download it as a PDF.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="stages">
+    <div class="container">
+      <div class="section-label">Who Is This For?</div>
+      <h2 class="section-title">Pick Your Stage</h2>
+      <div class="stages-grid">
+        <div class="stage-card" onclick="startQuiz('10th')"><div class="stage-num">10</div><div class="stage-info"><h3>After 10th</h3><p>Choose the right stream — Science, Commerce, or Arts — based on your interests and future goals.</p><ul><li>Stream selection guidance</li><li>Vocational course options</li><li>Long-term career mapping</li></ul></div><div class="stage-arrow">→</div></div>
+        <div class="stage-card" onclick="startQuiz('12th')"><div class="stage-num">12</div><div class="stage-info"><h3>After 12th</h3><p>From JEE &amp; NEET to design and law — find colleges and courses matching your rank and budget.</p><ul><li>Entrance exam alignment</li><li>College recommendations</li><li>Alternative career paths</li></ul></div><div class="stage-arrow">→</div></div>
+        <div class="stage-card" onclick="startQuiz('btech_during')"><div class="stage-num">B</div><div class="stage-info"><h3>During B.Tech</h3><p>Skill up, choose specializations, crack internships, and plan your career before graduation.</p><ul><li>Course &amp; skill suggestions</li><li>Internship strategies</li><li>Project &amp; certification paths</li></ul></div><div class="stage-arrow">→</div></div>
+        <div class="stage-card featured-stage" onclick="startQuiz('btech_after')"><div class="stage-num">★</div><div class="stage-info"><h3>After B.Tech</h3><p>Job offers vs higher studies? GATE, GRE, MBA, placements — we help you choose wisely.</p><ul><li>Job vs higher study analysis</li><li>GATE / GRE / MBA guidance</li><li>Salary &amp; growth comparison</li></ul></div><div class="stage-arrow">→</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-label">Features</div>
+      <h2 class="section-title">Everything You Need</h2>
+      <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon">🏫</div><h4>College Finder</h4><p>Filter 140+ colleges by budget, state, stream, and entrance exam directly from SQL.</p></div>
+        <div class="feature-card"><div class="feature-icon">📚</div><h4>Course Suggestions</h4><p>Get online and offline course recommendations for skill building and certifications.</p></div>
+        <div class="feature-card"><div class="feature-icon">🤖</div><h4>PathBot Assistant</h4><p>Ask career questions anytime. PathBot searches our SQL knowledge base 24/7.</p></div>
+        <div class="feature-card"><div class="feature-icon">💾</div><h4>Saved Reports</h4><p>Every quiz submission is saved with a report ID so you can reopen or compare past results.</p></div>
+        <div class="feature-card"><div class="feature-icon">📄</div><h4>PDF Download</h4><p>Download your full career suggestion report as a printable PDF document.</p></div>
+        <div class="feature-card"><div class="feature-icon">🗺️</div><h4>Career Roadmaps</h4><p>Step-by-step roadmaps from school to professional career for every path.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo" onclick="showPage('home')"><span class="logo-dot"></span>PathFinder</div>
+          <p>Empowering Indian students with data-driven career guidance. Full-stack web app built with HTML, CSS, JavaScript, Python (Flask), and SQL.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Navigate</h5>
+          <button onclick="showPage('home')">Home</button>
+          <button onclick="showPage('quiz')">Get Started</button>
+          <button onclick="showPage('explore')">Explore Directory</button>
+          <button onclick="showPage('history')">Saved Reports</button>
+        </div>
+        <div class="footer-links">
+          <h5>Stages</h5>
+          <button onclick="startQuiz('10th')">After 10th</button>
+          <button onclick="startQuiz('12th')">After 12th</button>
+          <button onclick="startQuiz('btech_during')">During B.Tech</button>
+          <button onclick="startQuiz('btech_after')">After B.Tech</button>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>© PathFinder Career Guidance System. Built with HTML, CSS, JS, Flask &amp; SQL.</p></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== QUIZ PAGE ===== -->
+<div class="page" id="page-quiz">
+  <div class="quiz-wrapper">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <h2>🎯 Career Guidance Quiz</h2>
+        <p>Answer a few questions to get personalised career suggestions</p>
+      </div>
+      <div id="stageSelector">
+        <div class="stage-picker">
+          <button class="stage-btn" onclick="initForm('10th')"><div class="sbnum">10</div><div><div style="font-size:1rem;font-weight:700">After 10th</div><div style="font-size:0.8rem;color:var(--text3)">Stream selection</div></div></button>
+          <button class="stage-btn" onclick="initForm('12th')"><div class="sbnum">12</div><div><div style="font-size:1rem;font-weight:700">After 12th</div><div style="font-size:0.8rem;color:var(--text3)">College &amp; career</div></div></button>
+          <button class="stage-btn" onclick="initForm('btech_during')"><div class="sbnum">B</div><div><div style="font-size:1rem;font-weight:700">During B.Tech</div><div style="font-size:0.8rem;color:var(--text3)">Skills &amp; internships</div></div></button>
+          <button class="stage-btn" onclick="initForm('btech_after')"><div class="sbnum">★</div><div><div style="font-size:1rem;font-weight:700">After B.Tech</div><div style="font-size:0.8rem;color:var(--text3)">Job / higher studies</div></div></button>
+        </div>
+        <button class="back-home-btn" onclick="showPage('home')">← Back to Home</button>
+      </div>
+      <div id="formContainer" style="display:none">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+        <div class="progress-label" id="progressLabel">Step 1 of 3</div>
+        <div id="formSteps"></div>
+        <div class="form-nav">
+          <button class="btn-ghost" id="prevBtn" style="display:none">← Back</button>
+          <button class="btn-primary" id="nextBtn">Next →</button>
+        </div>
+        <button class="back-home-btn" onclick="resetQuiz()">← Change Stage</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RESULTS PAGE ===== -->
+<div class="page" id="page-results">
+  <div class="results-wrapper">
+    <div class="results-top-bar">
+      <div class="report-id-label" id="reportIdLabel"></div>
+      <div>
+        <button id="retakeBtn" onclick="showPage('quiz')">↺ Retake Quiz</button>
+        <button id="historyBtn" onclick="showPage('history')">🗂 Saved Reports</button>
+        <button id="downloadPdf" onclick="window.print()">⬇ Download Report</button>
+      </div>
+    </div>
+    <div class="results-hero">
+      <div class="badge">✅ Analysis Complete</div>
+      <h1 id="resultsTitle">Your Career Suggestions</h1>
+      <p id="resultsSubtitle">Based on your profile — here are personalised career recommendations.</p>
+    </div>
+    <div class="results-body">
+      <div class="container">
+        <div id="loadingSpinner" class="loading-spinner">
+          <div class="spinner"></div>
+          <p style="color:var(--text2)">Analysing your profile…</p>
+        </div>
+        <div id="resultsBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EXPLORE DIRECTORY PAGE ===== -->
+<div class="page" id="page-explore">
+  <div class="results-wrapper">
+    <div class="results-hero">
+      <div class="badge">🔎 SQL Directory</div>
+      <h1>Explore Colleges &amp; Careers</h1>
+      <p>Search and filter our complete database of Indian colleges, careers, and online courses.</p>
+      <div class="explore-tabs">
+        <button class="filter-btn active" data-tab="colleges" onclick="switchExploreTab('colleges')">🏫 Colleges</button>
+        <button class="filter-btn" data-tab="careers" onclick="switchExploreTab('careers')">🎯 Careers</button>
+        <button class="filter-btn" data-tab="courses" onclick="switchExploreTab('courses')">📚 Courses</button>
+      </div>
+    </div>
+    <div class="results-body">
+      <div class="container" id="exploreContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SAVED REPORTS PAGE ===== -->
+<div class="page" id="page-history">
+  <div class="results-wrapper">
+    <div class="results-hero">
+      <div class="badge">💾 Saved in SQL</div>
+      <h1>Saved Career Reports</h1>
+      <p>Reopen or manage career guidance reports generated through the PathFinder quiz.</p>
+    </div>
+    <div class="results-body">
+      <div class="container" id="historyContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHATBOT ===== -->
+<div class="chatbot-fab" id="chatFab" title="Ask PathBot"><span class="fab-icon">💬</span><span class="fab-badge" id="fabBadge">1</span></div>
+<div class="chatbot-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div><div class="chat-name">PathBot</div><div class="chat-status">● Online</div></div>
+    <button class="chat-close" id="chatClose">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-suggestions" id="chatSuggestions"></div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Ask me anything about careers…" autocomplete="off"/>
+    <button id="chatSend">➤</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/results.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
