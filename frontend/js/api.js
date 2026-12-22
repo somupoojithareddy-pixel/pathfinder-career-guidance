@@ -23,9 +23,14 @@ const API = (function () {
         const errBody = await res.json().catch(() => ({}));
         throw new Error(errBody.error || `HTTP ${res.status}`);
       }
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        throw new Error("Non-JSON response (static mode)");
+      }
+      const data = await res.json();
       backendOnline = true;
       updateStatusPill(true);
-      return await res.json();
+      return data;
     } catch (err) {
       backendOnline = false;
       updateStatusPill(false);
