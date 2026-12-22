@@ -13,3 +13,6 @@ backend/pathfinder.db
 .env
 .DS_Store
 Thumbs.db
+
+# Netlify local link state
+.netlify/
